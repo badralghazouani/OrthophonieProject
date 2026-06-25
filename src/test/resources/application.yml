@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ortho;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    database-platform: org.hibernate.dialect.H2Dialect
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+app:
+  jwt:
+    secret: Y2hhbmdlLW1lLXRoaXMtaXMtYS1kZXYtb25seS1zZWNyZXQtMzJieXRlcyE=
+    expiration-minutes: 120
+    issuer: ortho-platform
+  media:
+    signing-secret: ZGV2LW1lZGlhLXNpZ25pbmctc2VjcmV0LWNoYW5nZS1tZS1wbGVhc2U=
+    playback-base-url: https://stub-cdn.ortho.local
+    token-ttl-seconds: 600

@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: orthophonie-platform
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/orthophonie}
+    username: ${DB_USERNAME:ortho}
+    password: ${DB_PASSWORD:ortho}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    # Base64-encoded 256-bit secret. Override in every real environment.
+    secret: ${JWT_SECRET:Y2hhbmdlLW1lLXRoaXMtaXMtYS1kZXYtb25seS1zZWNyZXQtMzJieXRlcyE=}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+    issuer: ortho-platform
+  media:
+    # Concrete provider is chosen in a later phase; the stub signs its own tokens.
+    signing-secret: ${MEDIA_SIGNING_SECRET:ZGV2LW1lZGlhLXNpZ25pbmctc2VjcmV0LWNoYW5nZS1tZS1wbGVhc2U=}
+    playback-base-url: ${MEDIA_PLAYBACK_BASE_URL:https://stub-cdn.ortho.local}
+    token-ttl-seconds: ${MEDIA_TOKEN_TTL_SECONDS:600}

@@ -1,0 +1,230 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-roles
+      author: ortho
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: name, type: varchar(32), constraints: { nullable: false, unique: true } }
+
+  - changeSet:
+      id: 001-users
+      author: ortho
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: email, type: varchar(255), constraints: { nullable: false, unique: true } }
+              - column: { name: password_hash, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: first_name, type: varchar(120), constraints: { nullable: false } }
+              - column: { name: last_name, type: varchar(120), constraints: { nullable: false } }
+              - column: { name: enabled, type: boolean, defaultValueBoolean: true, constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+
+  - changeSet:
+      id: 001-user-roles
+      author: ortho
+      changes:
+        - createTable:
+            tableName: user_roles
+            columns:
+              - column: { name: user_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: role_id, type: bigint, constraints: { nullable: false } }
+        - addPrimaryKey:
+            tableName: user_roles
+            columnNames: user_id, role_id
+            constraintName: pk_user_roles
+        - addForeignKeyConstraint:
+            baseTableName: user_roles
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_user_roles_user
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: user_roles
+            baseColumnNames: role_id
+            referencedTableName: roles
+            referencedColumnNames: id
+            constraintName: fk_user_roles_role
+            onDelete: CASCADE
+
+  - changeSet:
+      id: 001-courses
+      author: ortho
+      changes:
+        - createTable:
+            tableName: courses
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: title, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: slug, type: varchar(255), constraints: { nullable: false, unique: true } }
+              - column: { name: description, type: varchar(4000) }
+              - column: { name: access_type, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: price, type: "numeric(19,2)" }
+              - column: { name: currency, type: varchar(3) }
+              - column: { name: published, type: boolean, defaultValueBoolean: false, constraints: { nullable: false } }
+              - column: { name: instructor_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: courses
+            baseColumnNames: instructor_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_courses_instructor
+
+  - changeSet:
+      id: 001-formations
+      author: ortho
+      changes:
+        - createTable:
+            tableName: formations
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: title, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: description, type: varchar(4000) }
+              - column: { name: access_type, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: base_price, type: "numeric(19,2)" }
+              - column: { name: currency, type: varchar(3) }
+              - column: { name: published, type: boolean, defaultValueBoolean: false, constraints: { nullable: false } }
+              - column: { name: instructor_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: formations
+            baseColumnNames: instructor_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_formations_instructor
+
+  - changeSet:
+      id: 001-formation-sessions
+      author: ortho
+      changes:
+        - createTable:
+            tableName: formation_sessions
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: formation_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: name, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: start_date, type: timestamp }
+              - column: { name: end_date, type: timestamp }
+              - column: { name: capacity, type: int }
+              - column: { name: status, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: formation_sessions
+            baseColumnNames: formation_id
+            referencedTableName: formations
+            referencedColumnNames: id
+            constraintName: fk_sessions_formation
+            onDelete: CASCADE
+
+  - changeSet:
+      id: 001-course-contents
+      author: ortho
+      changes:
+        - createTable:
+            tableName: course_contents
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: title, type: varchar(255), constraints: { nullable: false } }
+              - column: { name: content_type, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: sequence_order, type: int, defaultValueNumeric: 0, constraints: { nullable: false } }
+              - column: { name: video_reference_id, type: varchar(255) }
+              - column: { name: duration_seconds, type: int }
+              - column: { name: access_type, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: publish_at, type: timestamp }
+              - column: { name: course_id, type: bigint }
+              - column: { name: session_id, type: bigint }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: course_contents
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            constraintName: fk_content_course
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: course_contents
+            baseColumnNames: session_id
+            referencedTableName: formation_sessions
+            referencedColumnNames: id
+            constraintName: fk_content_session
+            onDelete: CASCADE
+        - sql:
+            sql: >
+              ALTER TABLE course_contents ADD CONSTRAINT chk_content_single_owner
+              CHECK ((course_id IS NOT NULL AND session_id IS NULL)
+                  OR (course_id IS NULL AND session_id IS NOT NULL))
+
+  - changeSet:
+      id: 001-enrollments
+      author: ortho
+      changes:
+        - createTable:
+            tableName: enrollments
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: user_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: enrollable_type, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: enrollable_id, type: uuid, constraints: { nullable: false } }
+              - column: { name: status, type: varchar(16), constraints: { nullable: false } }
+              - column: { name: enrolled_at, type: timestamp }
+              - column: { name: expires_at, type: timestamp }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: enrollments
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_enrollments_user
+        - addUniqueConstraint:
+            tableName: enrollments
+            columnNames: user_id, enrollable_type, enrollable_id
+            constraintName: uq_enrollment_user_target
+
+  - changeSet:
+      id: 001-payments
+      author: ortho
+      changes:
+        - createTable:
+            tableName: payments
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: enrollment_id, type: bigint, constraints: { nullable: false, unique: true } }
+              - column: { name: user_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: stripe_payment_intent_id, type: varchar(255) }
+              - column: { name: amount, type: "numeric(19,2)", constraints: { nullable: false } }
+              - column: { name: currency, type: varchar(3), constraints: { nullable: false } }
+              - column: { name: status, type: varchar(24), constraints: { nullable: false } }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: payments
+            baseColumnNames: enrollment_id
+            referencedTableName: enrollments
+            referencedColumnNames: id
+            constraintName: fk_payments_enrollment
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: payments
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_payments_user

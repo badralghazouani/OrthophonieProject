@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-roles
+      author: ortho
+      changes:
+        - insert:
+            tableName: roles
+            columns:
+              - column: { name: name, value: ADMIN }
+        - insert:
+            tableName: roles
+            columns:
+              - column: { name: name, value: INSTRUCTOR }
+        - insert:
+            tableName: roles
+            columns:
+              - column: { name: name, value: MEMBER }
+      rollback:
+        - delete:
+            tableName: roles
+            where: name IN ('ADMIN', 'INSTRUCTOR', 'MEMBER')
