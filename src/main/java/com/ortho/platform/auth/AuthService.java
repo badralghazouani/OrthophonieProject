@@ -3,6 +3,7 @@ package com.ortho.platform.auth;
 import com.ortho.platform.auth.dto.AuthResponse;
 import com.ortho.platform.auth.dto.LoginRequest;
 import com.ortho.platform.auth.dto.RegisterRequest;
+import com.ortho.platform.auth.token.TokenRevocationService;
 import com.ortho.platform.common.enums.RoleName;
 import com.ortho.platform.common.exception.ConflictException;
 import com.ortho.platform.config.JwtProperties;
@@ -29,6 +30,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final JwtProperties jwtProperties;
+    private final TokenRevocationService tokenRevocationService;
 
     public AuthService(
             UserRepository userRepository,
@@ -36,13 +38,15 @@ public class AuthService {
             PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager,
             JwtService jwtService,
-            JwtProperties jwtProperties) {
+            JwtProperties jwtProperties,
+            TokenRevocationService tokenRevocationService) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
         this.jwtProperties = jwtProperties;
+        this.tokenRevocationService = tokenRevocationService;
     }
 
     /** Registers a new MEMBER and immediately issues a token. */
@@ -81,6 +85,11 @@ public class AuthService {
                         .findByEmailIgnoreCase(principal.getUsername())
                         .orElseThrow();
         return buildResponse(principal, user);
+    }
+
+    /** Revokes the given access token server-side; invalid or expired tokens are ignored. */
+    public void logout(String token) {
+        jwtService.parseClaims(token).ifPresent(tokenRevocationService::revoke);
     }
 
     private AuthResponse buildResponse(AppUserPrincipal principal, User user) {

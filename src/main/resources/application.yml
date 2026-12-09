@@ -35,6 +35,10 @@ app:
     secret: ${JWT_SECRET:Y2hhbmdlLW1lLXRoaXMtaXMtYS1kZXYtb25seS1zZWNyZXQtMzJieXRlcyE=}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
     issuer: ortho-platform
+  password-reset:
+    # Angular page that receives ?token=... from the e-mailed link.
+    reset-url: ${PASSWORD_RESET_URL:http://localhost:4200/reset-password}
+    token-ttl-minutes: ${PASSWORD_RESET_TTL_MINUTES:30}
   media:
     # Concrete provider is chosen in a later phase; the stub signs its own tokens.
     signing-secret: ${MEDIA_SIGNING_SECRET:ZGV2LW1lZGlhLXNpZ25pbmctc2VjcmV0LWNoYW5nZS1tZS1wbGVhc2U=}
