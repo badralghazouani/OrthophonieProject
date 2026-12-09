@@ -35,10 +35,12 @@ public class AccessEvaluator {
     @Transactional(readOnly = true)
     public boolean canViewContent(UUID contentPublicId, Authentication authentication) {
         CourseContent content = contentRepository.findByPublicId(contentPublicId).orElse(null);
-        if (content == null) {
-            return false;
-        }
+        return content != null && canViewContent(content, authentication);
+    }
 
+    /** Same policy as {@link #canViewContent(UUID, Authentication)} for an already-loaded item. */
+    @Transactional(readOnly = true)
+    public boolean canViewContent(CourseContent content, Authentication authentication) {
         // Public content is open to anyone (including unauthenticated catalog browsers).
         if (content.getAccessType() == AccessType.PUBLIC) {
             return true;
@@ -73,6 +75,16 @@ public class AccessEvaluator {
 
         return enrollmentRepository.existsByUserIdAndEnrollableTypeAndEnrollableIdAndStatus(
                 principal.getId(), type, targetId, EnrollmentStatus.ACTIVE);
+    }
+
+    /** True for admins and the course's own instructor (they see unpublished/locked material). */
+    public boolean canManageCourse(Course course, Authentication authentication) {
+        if (authentication == null
+                || !(authentication.getPrincipal() instanceof AppUserPrincipal principal)) {
+            return false;
+        }
+        return hasRole(authentication, "ROLE_ADMIN")
+                || course.getInstructor().getPublicId().equals(principal.getPublicId());
     }
 
     private boolean isOwningInstructor(CourseContent content, AppUserPrincipal principal) {

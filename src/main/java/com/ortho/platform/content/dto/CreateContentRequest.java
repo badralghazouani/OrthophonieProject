@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 
 public record CreateContentRequest(
         @NotBlank String title,
+        String description,
         @NotNull ContentType contentType,
         @PositiveOrZero int sequenceOrder,
         /** Opaque asset reference at the video provider (required for VIDEO content). */

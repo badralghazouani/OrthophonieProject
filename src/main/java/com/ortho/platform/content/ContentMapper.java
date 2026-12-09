@@ -14,6 +14,7 @@ public final class ContentMapper {
         return new ContentDto(
                 content.getPublicId(),
                 content.getTitle(),
+                content.getDescription(),
                 content.getContentType(),
                 content.getSequenceOrder(),
                 content.getDurationSeconds(),

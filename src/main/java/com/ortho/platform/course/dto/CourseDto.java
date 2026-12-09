@@ -12,5 +12,6 @@ public record CourseDto(
         AccessType accessType,
         BigDecimal price,
         String currency,
+        String thumbnailUrl,
         boolean published,
         UUID instructorId) {}

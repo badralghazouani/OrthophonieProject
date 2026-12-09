@@ -92,6 +92,7 @@ public class ContentService {
         }
         CourseContent content = new CourseContent();
         content.setTitle(request.title());
+        content.setDescription(request.description());
         content.setContentType(request.contentType());
         content.setSequenceOrder(request.sequenceOrder());
         content.setVideoReferenceId(request.videoReferenceId());

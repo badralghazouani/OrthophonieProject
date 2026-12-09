@@ -12,6 +12,7 @@ import java.util.UUID;
 public record ContentDto(
         UUID id,
         String title,
+        String description,
         ContentType contentType,
         int sequenceOrder,
         Integer durationSeconds,

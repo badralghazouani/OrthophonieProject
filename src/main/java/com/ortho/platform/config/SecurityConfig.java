@@ -54,7 +54,15 @@ public class SecurityConfig {
                                         .permitAll()
                                         // Public catalog browsing (read-only). Each item still
                                         // returns DTOs only; private content is gated separately.
-                                        .requestMatchers(HttpMethod.GET, "/api/courses", "/api/courses/*")
+                                        .requestMatchers(
+                                                HttpMethod.GET,
+                                                "/api/courses",
+                                                "/api/courses/*",
+                                                "/api/courses/*/outline")
+                                        .permitAll()
+                                        // PUBLIC lessons can be previewed anonymously; the
+                                        // @access.canViewContent check still gates the rest.
+                                        .requestMatchers(HttpMethod.GET, "/api/content/*/playback")
                                         .permitAll()
                                         .requestMatchers(
                                                 HttpMethod.GET, "/api/formations", "/api/formations/*")
