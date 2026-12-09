@@ -15,6 +15,7 @@ public final class CourseMapper {
                 course.getAccessType(),
                 course.getPrice(),
                 course.getCurrency(),
+                course.getThumbnailUrl(),
                 course.isPublished(),
                 course.getInstructor().getPublicId());
     }

@@ -41,6 +41,10 @@ public class Course extends BaseEntity {
     @Column(length = 3)
     private String currency;
 
+    /** Cover image shown on catalog cards and the course page (external URL). */
+    @Column(name = "thumbnail_url", length = 1024)
+    private String thumbnailUrl;
+
     @Column(nullable = false)
     private boolean published = false;
 

@@ -18,6 +18,11 @@ export const routes: Routes = [
       import('./features/catalog/catalog.component').then((m) => m.CatalogComponent),
   },
   {
+    path: 'courses/:id',
+    loadComponent: () =>
+      import('./features/course/course-player.component').then((m) => m.CoursePlayerComponent),
+  },
+  {
     path: 'my-enrollments',
     canActivate: [authGuard],
     loadComponent: () =>

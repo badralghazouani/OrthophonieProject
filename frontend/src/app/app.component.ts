@@ -16,7 +16,7 @@ import { AuthService } from './core/auth.service';
           *ngIf="auth.isAuthenticated()"
           routerLink="/my-enrollments"
           routerLinkActive="active"
-          >Mes inscriptions</a
+          >Mes cours</a
         >
         <span class="spacer"></span>
         <ng-container *ngIf="auth.currentUser() as user; else guest">

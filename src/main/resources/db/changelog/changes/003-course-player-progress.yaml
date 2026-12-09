@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-course-thumbnail-and-lesson-description
+      author: ortho
+      changes:
+        - addColumn:
+            tableName: courses
+            columns:
+              - column: { name: thumbnail_url, type: varchar(1024) }
+        - addColumn:
+            tableName: course_contents
+            columns:
+              - column: { name: description, type: varchar(4000) }
+
+  - changeSet:
+      id: 003-content-progress
+      author: ortho
+      changes:
+        - createTable:
+            tableName: content_progress
+            columns:
+              - column: { name: id, type: bigint, autoIncrement: true, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: public_id, type: uuid, constraints: { nullable: false, unique: true } }
+              - column: { name: user_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: content_id, type: bigint, constraints: { nullable: false } }
+              - column: { name: completed, type: boolean, defaultValueBoolean: false, constraints: { nullable: false } }
+              - column: { name: completed_at, type: timestamp }
+              - column: { name: last_position_seconds, type: int }
+              - column: { name: created_at, type: timestamp, constraints: { nullable: false } }
+              - column: { name: updated_at, type: timestamp, constraints: { nullable: false } }
+        - addForeignKeyConstraint:
+            baseTableName: content_progress
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_progress_user
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: content_progress
+            baseColumnNames: content_id
+            referencedTableName: course_contents
+            referencedColumnNames: id
+            constraintName: fk_progress_content
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: content_progress
+            columnNames: user_id, content_id
+            constraintName: uq_progress_user_content

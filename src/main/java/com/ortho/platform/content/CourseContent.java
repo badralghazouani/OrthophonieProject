@@ -33,6 +33,9 @@ public class CourseContent extends BaseEntity {
     @Column(nullable = false)
     private String title;
 
+    @Column(length = 4000)
+    private String description;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "content_type", nullable = false, length = 16)
     private ContentType contentType;

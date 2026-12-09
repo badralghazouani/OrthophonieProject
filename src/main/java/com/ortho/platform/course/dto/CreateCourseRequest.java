@@ -12,4 +12,5 @@ public record CreateCourseRequest(
         String description,
         @NotNull AccessType accessType,
         @PositiveOrZero BigDecimal price,
-        String currency) {}
+        String currency,
+        String thumbnailUrl) {}

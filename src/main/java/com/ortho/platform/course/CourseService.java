@@ -44,6 +44,7 @@ public class CourseService {
         course.setAccessType(request.accessType());
         course.setPrice(request.price());
         course.setCurrency(request.currency());
+        course.setThumbnailUrl(request.thumbnailUrl());
         course.setInstructor(currentUserProvider.currentUser());
         return CourseMapper.toDto(courseRepository.save(course));
     }
