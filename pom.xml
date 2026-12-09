@@ -96,9 +96,10 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <!-- In-memory/file DB: used by tests and by the "local" profile (no Docker needed). -->
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 

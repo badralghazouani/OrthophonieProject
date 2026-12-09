@@ -1,0 +1,11 @@
+# Profile "local": runs the backend without PostgreSQL/Docker, using an H2 file database
+# stored in ./data. Start with:  ./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:file:./data/orthophonie;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
