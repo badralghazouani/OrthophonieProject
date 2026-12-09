@@ -4,9 +4,15 @@ Angular 18 single-page app for the Orthophonie LMS, consuming the Spring Boot RE
 
 ## Scope (this slice)
 
-- **Auth** — register & login forms; JWT is stored in `localStorage` and attached to every API
-  call by a functional HTTP interceptor.
-- **Route guard** — `my-enrollments` is protected; anonymous users are redirected to `/login`.
+- **Auth** — register, login, logout, forgot / reset password. The JWT and its expiry are stored
+  in `localStorage` and attached to calls to our API (never to other hosts) by a functional HTTP
+  interceptor. A 401 on an authenticated call (expired or revoked token) clears the session and
+  redirects to `/login?expired=1`. Logout clears the session at once and revokes the token on the
+  backend (`POST /api/auth/logout`).
+- **Password reset** — `/forgot-password` asks the backend to send a link; the link opens
+  `/reset-password?token=…`, which sets the new password and signs the user out everywhere.
+- **Route guards** — `authGuard` protects `my-enrollments`; `guestGuard` keeps signed-in users
+  off login / register / forgot-password.
 - **Catalog** — public listing of published Courses and Formations.
 - **My enrollments** — the signed-in member's enrollments (status + payment info).
 
@@ -19,7 +25,7 @@ login/logout without manual subscriptions.
 src/app/
   core/        models, AuthService, CatalogService, auth interceptor + guard
   features/
-    auth/      login, register
+    auth/      login, register, forgot-password, reset-password
     catalog/   catalog list
     enrollments/ my-enrollments
   app.component.ts   root + navbar
@@ -54,3 +60,12 @@ npm run build      # outputs to dist/ortho-frontend
 2. Open `http://localhost:4200`, register a member, and browse the catalog.
 3. Sign in as the bootstrap admin (`admin@ortho.local` / `ChangeMe123!`) to see instructor/admin
    capabilities once the management screens are added in a later slice.
+
+## Tests
+
+Unit tests use Karma + Jasmine:
+
+```bash
+npm test           # watch mode in Chrome
+npm run test:ci    # single headless run (set CHROME_BIN if Chrome is not on the PATH)
+```

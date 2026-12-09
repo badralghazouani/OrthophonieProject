@@ -20,6 +20,7 @@ public class AppUserPrincipal implements UserDetails {
     private final String email;
     private final String passwordHash;
     private final boolean enabled;
+    private final int tokenVersion;
     private final List<GrantedAuthority> authorities;
 
     public AppUserPrincipal(User user) {
@@ -28,6 +29,7 @@ public class AppUserPrincipal implements UserDetails {
         this.email = user.getEmail();
         this.passwordHash = user.getPasswordHash();
         this.enabled = user.isEnabled();
+        this.tokenVersion = user.getTokenVersion();
         this.authorities =
                 user.getRoles().stream()
                         .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().name()))
@@ -40,6 +42,10 @@ public class AppUserPrincipal implements UserDetails {
 
     public UUID getPublicId() {
         return publicId;
+    }
+
+    public int getTokenVersion() {
+        return tokenVersion;
     }
 
     @Override

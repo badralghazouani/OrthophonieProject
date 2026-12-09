@@ -1,6 +1,8 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:ortho;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    # One in-memory database per Spring context (contexts with @MockBean get their own), so
+    # Liquibase never runs twice against the same schema.
+    url: jdbc:h2:mem:ortho-${random.uuid};MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
     username: sa
     password: ""
     driver-class-name: org.h2.Driver
@@ -17,6 +19,9 @@ app:
     secret: Y2hhbmdlLW1lLXRoaXMtaXMtYS1kZXYtb25seS1zZWNyZXQtMzJieXRlcyE=
     expiration-minutes: 120
     issuer: ortho-platform
+  password-reset:
+    reset-url: http://localhost:4200/reset-password
+    token-ttl-minutes: 30
   media:
     signing-secret: ZGV2LW1lZGlhLXNpZ25pbmctc2VjcmV0LWNoYW5nZS1tZS1wbGVhc2U=
     playback-base-url: https://stub-cdn.ortho.local

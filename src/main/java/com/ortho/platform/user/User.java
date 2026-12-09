@@ -34,6 +34,13 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private boolean enabled = true;
 
+    /**
+     * Bumped whenever every outstanding JWT of this user must stop working (e.g. after a password
+     * reset). Tokens carry the version they were issued with in the {@code tv} claim.
+     */
+    @Column(name = "token_version", nullable = false)
+    private int tokenVersion = 0;
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "user_roles",
@@ -43,5 +50,9 @@ public class User extends BaseEntity {
 
     public void addRole(Role role) {
         roles.add(role);
+    }
+
+    public void incrementTokenVersion() {
+        tokenVersion++;
     }
 }

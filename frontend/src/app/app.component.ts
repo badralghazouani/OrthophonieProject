@@ -40,7 +40,6 @@ export class AppComponent {
 
   logout(event: Event): void {
     event.preventDefault();
-    this.auth.logout();
-    void this.router.navigate(['/login']);
+    this.auth.logout().subscribe(() => void this.router.navigate(['/login']));
   }
 }

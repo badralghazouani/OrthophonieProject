@@ -64,6 +64,25 @@ Configuration is environment-driven (see `application.yml`): `DB_URL`, `DB_USERN
 A bootstrap admin is created on first start if no admin exists; configure with
 `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults `admin@ortho.local` / `ChangeMe123!`).
 
+## Authentication
+
+| Endpoint                          | Notes                                                        |
+|-----------------------------------|--------------------------------------------------------------|
+| `POST /api/auth/register`         | creates a MEMBER and returns a JWT                           |
+| `POST /api/auth/login`            | returns a JWT                                                |
+| `POST /api/auth/logout`           | revokes the bearer token sent with it (204, idempotent)      |
+| `POST /api/auth/forgot-password`  | always 202; e-mails a single-use reset link if the account exists |
+| `POST /api/auth/reset-password`   | `{token, newPassword}`; 400 if the link is invalid, used or expired |
+
+JWTs stay stateless, with two server-side checks: each token has a `jti` that logout adds to a
+`revoked_tokens` denylist (purged once the token would have expired), and a `tv` claim that must
+match `users.token_version`, which a password reset bumps so every older token stops working.
+
+Reset links point at `PASSWORD_RESET_URL` (default `http://localhost:4200/reset-password`) and
+expire after `PASSWORD_RESET_TTL_MINUTES` (default 30). Only a SHA-256 hash of the token is
+stored. **No mail provider is wired yet:** `LoggingPasswordResetNotifier` writes the link to the
+application log; replace that bean with a real `PasswordResetNotifier` before production.
+
 ## Tests
 
 ```bash
