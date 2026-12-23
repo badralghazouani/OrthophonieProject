@@ -14,8 +14,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * The shared media unit for both content models. It is owned by exactly one of a {@link Course}
@@ -26,8 +24,6 @@ import lombok.Setter;
  */
 @Entity
 @Table(name = "course_contents")
-@Getter
-@Setter
 public class CourseContent extends BaseEntity {
 
     @Column(nullable = false)
@@ -62,4 +58,76 @@ public class CourseContent extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "session_id")
     private FormationSession session;
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public ContentType getContentType() {
+        return contentType;
+    }
+
+    public void setContentType(ContentType contentType) {
+        this.contentType = contentType;
+    }
+
+    public int getSequenceOrder() {
+        return sequenceOrder;
+    }
+
+    public void setSequenceOrder(int sequenceOrder) {
+        this.sequenceOrder = sequenceOrder;
+    }
+
+    public String getVideoReferenceId() {
+        return videoReferenceId;
+    }
+
+    public void setVideoReferenceId(String videoReferenceId) {
+        this.videoReferenceId = videoReferenceId;
+    }
+
+    public Integer getDurationSeconds() {
+        return durationSeconds;
+    }
+
+    public void setDurationSeconds(Integer durationSeconds) {
+        this.durationSeconds = durationSeconds;
+    }
+
+    public AccessType getAccessType() {
+        return accessType;
+    }
+
+    public void setAccessType(AccessType accessType) {
+        this.accessType = accessType;
+    }
+
+    public LocalDateTime getPublishAt() {
+        return publishAt;
+    }
+
+    public void setPublishAt(LocalDateTime publishAt) {
+        this.publishAt = publishAt;
+    }
+
+    public Course getCourse() {
+        return course;
+    }
+
+    public void setCourse(Course course) {
+        this.course = course;
+    }
+
+    public FormationSession getSession() {
+        return session;
+    }
+
+    public void setSession(FormationSession session) {
+        this.session = session;
+    }
 }

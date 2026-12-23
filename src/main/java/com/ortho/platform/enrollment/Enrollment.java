@@ -15,8 +15,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDateTime;
 import java.util.UUID;
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  * A user's enrollment into either a {@link com.ortho.platform.course.Course} or a
@@ -30,8 +28,6 @@ import lombok.Setter;
                 @UniqueConstraint(
                         name = "uq_enrollment_user_target",
                         columnNames = {"user_id", "enrollable_type", "enrollable_id"}))
-@Getter
-@Setter
 public class Enrollment extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -54,4 +50,52 @@ public class Enrollment extends BaseEntity {
 
     @Column(name = "expires_at")
     private LocalDateTime expiresAt;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public EnrollableType getEnrollableType() {
+        return enrollableType;
+    }
+
+    public void setEnrollableType(EnrollableType enrollableType) {
+        this.enrollableType = enrollableType;
+    }
+
+    public UUID getEnrollableId() {
+        return enrollableId;
+    }
+
+    public void setEnrollableId(UUID enrollableId) {
+        this.enrollableId = enrollableId;
+    }
+
+    public EnrollmentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(EnrollmentStatus status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getEnrolledAt() {
+        return enrolledAt;
+    }
+
+    public void setEnrolledAt(LocalDateTime enrolledAt) {
+        this.enrolledAt = enrolledAt;
+    }
+
+    public LocalDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(LocalDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
 }
