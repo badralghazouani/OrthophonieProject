@@ -35,3 +35,6 @@ bin/
 ### Env / secrets ###
 .env
 *.local.yml
+
+### Local run helpers (run.sh) ###
+.run/

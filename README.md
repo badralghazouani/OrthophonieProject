@@ -48,21 +48,55 @@ The API exposes **DTOs only** — entities and internal IDs never cross the boun
 
 ## Running locally
 
+Requires **Docker Desktop** (running), **JDK 17+**, **Node.js 18.19+/20+/22**, and **git**.
+
+### One command (macOS / Linux)
+
 ```bash
-# 1. Start PostgreSQL
-docker compose up -d
+./run.sh        # starts PostgreSQL + backend + frontend
+```
 
-# 2. Run the app (Liquibase applies the schema on startup)
-./mvnw spring-boot:run
+Then open **http://localhost:4200** in your browser and sign in as the bootstrap admin
+(`admin@ortho.local` / `ChangeMe123!`). `run.sh` checks prerequisites, brings up PostgreSQL,
+launches the backend in the background (logs in `.run/backend.log`), installs frontend
+dependencies on first run, and then runs the Angular dev server in the foreground.
 
-# Swagger UI: http://localhost:8080/swagger-ui.html
+```bash
+./seed.sh       # (optional) add demo content: one free course + one paid formation
+./stop.sh       # stop backend + PostgreSQL (data preserved; use --wipe to reset the DB)
+```
+
+| What | URL |
+|------|-----|
+| Frontend (Angular) | http://localhost:4200 |
+| API (Spring Boot)  | http://localhost:8080 |
+| Swagger UI         | http://localhost:8080/swagger-ui.html |
+
+> The catalog only lists **published** items, so a fresh database looks empty until you publish a
+> course/formation — run `./seed.sh`, or do it via Swagger / the API as the admin.
+
+### Manual (two terminals)
+
+```bash
+docker compose up -d                          # PostgreSQL
+./mvnw spring-boot:run                         # terminal 1 — backend (Liquibase applies the schema)
+cd frontend && npm install && npm start        # terminal 2 — frontend
 ```
 
 Configuration is environment-driven (see `application.yml`): `DB_URL`, `DB_USERNAME`,
-`DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MINUTES`, `MEDIA_SIGNING_SECRET`, etc.
+`DB_PASSWORD`, `JWT_SECRET`, `JWT_EXPIRATION_MINUTES`, `MEDIA_SIGNING_SECRET`,
+`CORS_ALLOWED_ORIGINS`, etc.
 
 A bootstrap admin is created on first start if no admin exists; configure with
 `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults `admin@ortho.local` / `ChangeMe123!`).
+
+### Troubleshooting
+
+- **`Docker is installed but not running`** — start Docker Desktop and retry.
+- **Port already in use** (`5432`, `8080`, or `4200`) — stop whatever holds it, or change the port
+  (`SERVER_PORT` for the API, `docker-compose.yml` for Postgres, `npm start -- --port <n>` for the UI).
+- **Wrong Java** — `run.sh` requires JDK 17+; point `JAVA_HOME` at a 17+ JDK.
+- **Catalog is empty** — expected on a fresh DB; run `./seed.sh` or publish an item.
 
 ## Tests
 
